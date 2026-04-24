@@ -17,8 +17,12 @@ public class FEItv {
      */
     public static void main(String[] args) {
             JanelaInicial  ji = new JanelaInicial();
+            //JanelaLogin jl = new JanelaLogin();
+            //JanelaCadastro jc = new JanelaCadastro();
+            
             
             ji.setVisible(true);
+            //jc.setVisible(true);
            
     }
     
