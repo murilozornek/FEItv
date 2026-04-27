@@ -58,6 +58,7 @@ public class JanelaLogin extends javax.swing.JFrame {
 
         btn_1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btn_1.setText("Entrar");
+        btn_1.addActionListener(this::btn_1ActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -107,6 +108,10 @@ public class JanelaLogin extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btn_1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_1ActionPerformed
+        control.loginUsuario();
+    }//GEN-LAST:event_btn_1ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -124,7 +129,7 @@ public class JanelaLogin extends javax.swing.JFrame {
                 }
             }
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
+           ex.printStackTrace();
         }
         //</editor-fold>
 

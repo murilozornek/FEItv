@@ -5,8 +5,10 @@
 package Controller;
 
 import Model.Pessoa;
+import View.JanelaLogado;
 import View.JanelaLogin;
 import dao.Conexao;
+import dao.UsuarioDAO;
 
 import java.sql.Connection;
 import java.sql.ResultSet;
@@ -20,8 +22,33 @@ public class ControleLogin {
         this.tela3 = tela3;
     }
     
-    public void loginUsuario(){
-        Pessoa pessoa = new Pessoa(null,tela3.getNome)
+    public void loginUsuario() {
+        Pessoa pessoa = new Pessoa(null,tela3.getTxtNomeUsuario().getText(),tela3.getTxtSenhaUsuario().getText());
+        Conexao conexao = new Conexao();
+        
+        try{
+            Connection conn = conexao.getConnection();
+            UsuarioDAO dao = new UsuarioDAO(conn);
+            ResultSet resultado = dao.consultar(pessoa);
+            if(resultado.next()){
+                JOptionPane.showMessageDialog(tela3, "Login efetuado com sucesso",
+                        "Aviso", JOptionPane.INFORMATION_MESSAGE);
+                String nome = resultado.getString("nome");
+                String nome_usuario = resultado.getString("nome_usuario");
+                String senha = resultado.getString("senha");
+                JanelaLogado tela4 = new JanelaLogado(new Pessoa(nome,nome_usuario,senha));
+                tela4.setVisible(true);
+                tela3.setVisible(false);
+                
+            }else{
+                JOptionPane.showMessageDialog(tela3, "Login nao efetuado","Error",
+                                                JOptionPane.ERROR_MESSAGE);
+            }
+        }catch(SQLException e){
+            JOptionPane.showMessageDialog(tela3, "Erro de conexão","Erro",
+                                            JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+        }
     }
     
 }

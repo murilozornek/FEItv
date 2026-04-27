@@ -4,19 +4,21 @@
  */
 package View;
 
+import Controller.ControleLogado;
+import Model.Pessoa;
 /**
  *
  * @author Murilo
  */
 public class JanelaLogado extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JanelaLogado.class.getName());
-
+    private ControleLogado control;
     /**
      * Creates new form JanelaLogado
      */
-    public JanelaLogado() {
+    public JanelaLogado(Pessoa pessoa) {
         initComponents();
+        control = new ControleLogado(this,pessoa);
     }
 
     /**
@@ -28,21 +30,102 @@ public class JanelaLogado extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        btn_buscar = new javax.swing.JButton();
+        btn_videosBuscados = new javax.swing.JButton();
+        btn_curtirDescutir = new javax.swing.JButton();
+        btn_GerenciarLista = new javax.swing.JButton();
+        btn_sair = new javax.swing.JButton();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel1.setText("Página Principal");
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel2.setText("Escolha uma opção abaixo:");
+
+        btn_buscar.setText("Buscar video pelo nome");
+        btn_buscar.addActionListener(this::btn_buscarActionPerformed);
+
+        btn_videosBuscados.setText("Visualizar historico de videos");
+        btn_videosBuscados.addActionListener(this::btn_videosBuscadosActionPerformed);
+
+        btn_curtirDescutir.setText("Curtir ou Descurtir videos");
+        btn_curtirDescutir.addActionListener(this::btn_curtirDescutirActionPerformed);
+
+        btn_GerenciarLista.setText("Gerenciar lista de videos favoritos");
+        btn_GerenciarLista.addActionListener(this::btn_GerenciarListaActionPerformed);
+
+        btn_sair.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btn_sair.setText("Sair");
+        btn_sair.addActionListener(this::btn_sairActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(btn_sair, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btn_GerenciarLista, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btn_curtirDescutir, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btn_videosBuscados, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createSequentialGroup()
+                            .addGap(157, 157, 157)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(layout.createSequentialGroup()
+                            .addGap(136, 136, 136)
+                            .addComponent(jLabel2))
+                        .addGroup(layout.createSequentialGroup()
+                            .addGap(110, 110, 110)
+                            .addComponent(btn_buscar, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(155, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(24, 24, 24)
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel2)
+                .addGap(35, 35, 35)
+                .addComponent(btn_buscar)
+                .addGap(18, 18, 18)
+                .addComponent(btn_videosBuscados)
+                .addGap(18, 18, 18)
+                .addComponent(btn_curtirDescutir)
+                .addGap(18, 18, 18)
+                .addComponent(btn_GerenciarLista)
+                .addGap(44, 44, 44)
+                .addComponent(btn_sair)
+                .addContainerGap(52, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btn_buscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_buscarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btn_buscarActionPerformed
+
+    private void btn_videosBuscadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_videosBuscadosActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btn_videosBuscadosActionPerformed
+
+    private void btn_curtirDescutirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_curtirDescutirActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btn_curtirDescutirActionPerformed
+
+    private void btn_GerenciarListaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_GerenciarListaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btn_GerenciarListaActionPerformed
+
+    private void btn_sairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_sairActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btn_sairActionPerformed
 
     /**
      * @param args the command line arguments
@@ -61,14 +144,21 @@ public class JanelaLogado extends javax.swing.JFrame {
                 }
             }
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
+           ex.printStackTrace();
         }
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new JanelaLogado().setVisible(true));
+        //java.awt.EventQueue.invokeLater(() -> new JanelaLogado().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btn_GerenciarLista;
+    private javax.swing.JButton btn_buscar;
+    private javax.swing.JButton btn_curtirDescutir;
+    private javax.swing.JButton btn_sair;
+    private javax.swing.JButton btn_videosBuscados;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     // End of variables declaration//GEN-END:variables
 }
