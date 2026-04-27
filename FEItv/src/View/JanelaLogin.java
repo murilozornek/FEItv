@@ -4,20 +4,30 @@
  */
 package View;
 
+import Controller.ControleLogin;
+import javax.swing.JTextField;
+
 /**
  *
  * @author Murilo
  */
 public class JanelaLogin extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JanelaLogin.class.getName());
-
-    /**
-     * Creates new form JanelaLogin
-     */
+   private ControleLogin control;
     public JanelaLogin() {
         initComponents();
+        control = new ControleLogin(this);
+        
     }
+
+    public JTextField getTxtNomeUsuario() {
+        return txtNomeUsuario;
+    }
+
+    public JTextField getTxtSenhaUsuario() {
+        return txtSenhaUsuario;
+    }
+    
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -35,7 +45,7 @@ public class JanelaLogin extends javax.swing.JFrame {
         txtNomeUsuario = new javax.swing.JTextField();
         txtSenhaUsuario = new javax.swing.JTextField();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         lbl_1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lbl_1.setText("Login");

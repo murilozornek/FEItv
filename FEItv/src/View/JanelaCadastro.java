@@ -65,7 +65,7 @@ public class JanelaCadastro extends javax.swing.JFrame {
         jTextArea2.setRows(5);
         jScrollPane1.setViewportView(jTextArea2);
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         lbl_1.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         lbl_1.setText("Cadastro");

@@ -6,6 +6,13 @@ package Controller;
 
 import Model.Pessoa;
 import View.JanelaCadastro;
+import dao.Conexao;
+import dao.UsuarioDAO;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
+
 
 /**
  *
@@ -23,6 +30,20 @@ public class ControleCadastro {
         String nome_usuario = tela2.getTxtUsuario().getText();
         String senha = tela2.getTxtSenha().getText();
         Pessoa usuario = new Pessoa(nome,nome_usuario,senha);
+        
+        Conexao conexao = new Conexao();
+        try{
+            Connection conn = conexao.getConnection();
+            UsuarioDAO dao = new UsuarioDAO(conn);
+            dao.cadastrar(usuario);
+            JOptionPane.showMessageDialog(tela2,"Usuario Cadastrado","Aviso",
+                                            JOptionPane.INFORMATION_MESSAGE);
+            
+        }  catch (SQLException e){
+               JOptionPane.showMessageDialog(tela2,"Usuario não cadastrado","Eroor",
+               JOptionPane.ERROR_MESSAGE );
+               e.printStackTrace();
+               }
     }
     
 }
