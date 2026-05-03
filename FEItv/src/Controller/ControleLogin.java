@@ -4,7 +4,7 @@
  */
 package Controller;
 
-import Model.Pessoa;
+import Model.Usuario;
 import View.JanelaLogado;
 import View.JanelaLogin;
 import dao.Conexao;
@@ -23,7 +23,7 @@ public class ControleLogin {
     }
     
     public void loginUsuario() {
-        Pessoa pessoa = new Pessoa(null,tela3.getTxtNomeUsuario().getText(),tela3.getTxtSenhaUsuario().getText());
+        Usuario pessoa = new Usuario(null,tela3.getTxtNomeUsuario().getText(),tela3.getTxtSenhaUsuario().getText());
         Conexao conexao = new Conexao();
         
         try{
@@ -36,7 +36,7 @@ public class ControleLogin {
                 String nome = resultado.getString("nome");
                 String nome_usuario = resultado.getString("nome_usuario");
                 String senha = resultado.getString("senha");
-                JanelaLogado tela4 = new JanelaLogado(new Pessoa(nome,nome_usuario,senha));
+                JanelaLogado tela4 = new JanelaLogado(new Usuario(nome,nome_usuario,senha));
                 tela4.setVisible(true);
                 tela3.setVisible(false);
                 

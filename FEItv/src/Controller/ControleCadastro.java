@@ -4,7 +4,7 @@
  */
 package Controller;
 
-import Model.Pessoa;
+import Model.Usuario;
 import View.JanelaCadastro;
 import dao.Conexao;
 import dao.UsuarioDAO;
@@ -29,7 +29,7 @@ public class ControleCadastro {
         String nome = tela2.getTxtNome().getText();
         String nome_usuario = tela2.getTxtUsuario().getText();
         String senha = tela2.getTxtSenha().getText();
-        Pessoa usuario = new Pessoa(nome,nome_usuario,senha);
+        Usuario usuario = new Usuario(nome,nome_usuario,senha);
         
         Conexao conexao = new Conexao();
         try{

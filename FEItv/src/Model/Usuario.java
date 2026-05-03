@@ -8,10 +8,10 @@ package Model;
  *
  * @author Murilo
  */
-public class Pessoa {
+public class Usuario {
     private String nome, nome_usuario, senha;
 
-    public Pessoa(String nome, String nome_usuario, String senha) {
+    public Usuario(String nome, String nome_usuario, String senha) {
         this.nome = nome;
         this.nome_usuario = nome_usuario;
         this.senha = senha;

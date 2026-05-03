@@ -5,7 +5,7 @@
 package View;
 
 import Controller.ControleLogado;
-import Model.Pessoa;
+import Model.Usuario;
 /**
  *
  * @author Murilo
@@ -16,7 +16,7 @@ public class JanelaLogado extends javax.swing.JFrame {
     /**
      * Creates new form JanelaLogado
      */
-    public JanelaLogado(Pessoa pessoa) {
+    public JanelaLogado(Usuario pessoa) {
         initComponents();
         control = new ControleLogado(this,pessoa);
     }

@@ -4,7 +4,7 @@
  */
 package Controller;
 
-import Model.Pessoa;
+import Model.Usuario;
 import View.JanelaLogado;
 
 /**
@@ -13,9 +13,9 @@ import View.JanelaLogado;
  */
 public class ControleLogado {
     private JanelaLogado tela4;
-    private Pessoa pessoa;
+    private Usuario pessoa;
 
-    public ControleLogado(JanelaLogado tela4, Pessoa pessoa) {
+    public ControleLogado(JanelaLogado tela4, Usuario pessoa) {
         this.tela4 = tela4;
         this.pessoa = pessoa;
     }

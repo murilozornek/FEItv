@@ -7,7 +7,7 @@ package dao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import Model.Pessoa;
+import Model.Usuario;
 import java.sql.ResultSet;
 
 public class UsuarioDAO {
@@ -18,7 +18,7 @@ public class UsuarioDAO {
     }
     
     
-    public void cadastrar(Pessoa pessoa)throws SQLException {
+    public void cadastrar(Usuario pessoa)throws SQLException {
         String sql = "insert into usuario(nome,nome_usuario,senha) values (?,?,?)";
         PreparedStatement statement = conn.prepareStatement(sql);
         
@@ -29,7 +29,7 @@ public class UsuarioDAO {
         statement.execute();
         conn.close();
     }
-    public ResultSet consultar(Pessoa pessoa) throws SQLException{
+    public ResultSet consultar(Usuario pessoa) throws SQLException{
         String sql = "SELECT * FROM usuario WHERE nome_usuario = ? AND senha = ?";
         PreparedStatement statement = conn.prepareStatement(sql);
         
