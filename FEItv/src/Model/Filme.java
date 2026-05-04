@@ -8,6 +8,24 @@ package Model;
  *
  * @author Murilo
  */
-public class Filme extends  {
+public class Filme extends Video {
+
+    public Filme(String titulo, String genero, int duracao, int ano) {
+        super(titulo, genero, duracao, ano);
+    }
+
+  
+
+    @Override
+    public void mostrarInfomacoes() {
+        System.out.println("Filme: "+ getTitulo());
+        System.out.println("Gênero: "+  getGenero());
+        System.out.println("Duração: "+ getDuracao() + "minutos");
+        
+    }
+
+    
+   
+    
     
 }

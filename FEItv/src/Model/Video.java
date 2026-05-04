@@ -10,14 +10,15 @@ package Model;
  */
 public abstract class Video {
     private String titulo,genero;
-    private int duracao;
+    private int id,duracao,ano;
     
     public abstract void mostrarInfomacoes();
 
-    public Video(String titulo, String genero, int duracao) {
+    public Video(String titulo, String genero, int duracao, int ano) {
         this.titulo = titulo;
         this.genero = genero;
         this.duracao = duracao;
+        this.ano = ano;
     }
 
     public String getTitulo() {
@@ -28,9 +29,19 @@ public abstract class Video {
         return genero;
     }
 
+    public int getId() {
+        return id;
+    }
+
     public int getDuracao() {
         return duracao;
     }
+
+    public int getAno() {
+        return ano;
+    }
+
+   
     
     
     

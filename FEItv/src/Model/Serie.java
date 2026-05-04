@@ -8,6 +8,26 @@ package Model;
  *
  * @author Murilo
  */
-public class Serie {
+public class Serie extends Video{
+    private int episodio, temporadas;
+
+    public Serie(int episodio, int temporadas, String titulo, String genero, int duracao, int ano) {
+        super(titulo, genero, duracao, ano);
+        this.episodio = episodio;
+        this.temporadas = temporadas;
+    }
+
+  
+
+    @Override
+    public void mostrarInfomacoes() {
+        System.out.println("Serie: " + getTitulo());
+        System.out.println("Gênero :" + getGenero());
+        System.out.println("Duração: " + getDuracao() + "minutos");
+        System.out.println("Temporadas: " + temporadas);
+        System.out.println("Episodios: "+ episodio);
+    }
+    
+    
     
 }
