@@ -29,7 +29,32 @@ public class ListaReproducao {
         this.nome = nome;
         this.videos = new ArrayList<>();
     }
+
+    public int getId() {
+        return id;
+    }
+
+    public int getUsuarioId() {
+        return usuarioId;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public ArrayList<Video> getVideos() {
+        return videos;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
     
-    
+    public void adicionarVideo(Video v){
+        videos.add(v);
+    }
+    public void removerVideo(Video v){
+        videos.remove(v);
+    }
     
 }
