@@ -9,8 +9,9 @@ package Model;
  * @author Murilo
  */
 public abstract class Video {
-    private String titulo,genero;
+    private String titulo,genero,imagem;
     private int id,duracao,ano;
+    
     
     public abstract void mostrarInfomacoes();
 
@@ -20,6 +21,23 @@ public abstract class Video {
         this.duracao = duracao;
         this.ano = ano;
     }
+
+    // para buscar no banco de dados
+    public Video(String titulo, String genero, int id, int duracao, int ano, 
+                 String imagem) {
+        this.titulo = titulo;
+        this.genero = genero;
+        this.id = id;
+        this.duracao = duracao;
+        this.ano = ano;
+        this.imagem = imagem;
+    }
+
+    public String getImagem() {
+        return imagem;
+    }
+    
+    
 
     public String getTitulo() {
         return titulo;

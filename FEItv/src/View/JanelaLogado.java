@@ -13,6 +13,7 @@ import Model.Usuario;
 public class JanelaLogado extends javax.swing.JFrame {
     
     private ControleLogado control;
+    JanelaBuscar tela5 = new JanelaBuscar();
     /**
      * Creates new form JanelaLogado
      */
@@ -109,6 +110,7 @@ public class JanelaLogado extends javax.swing.JFrame {
 
     private void btn_buscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_buscarActionPerformed
         // TODO add your handling code here:
+        tela5.setVisible(true);
     }//GEN-LAST:event_btn_buscarActionPerformed
 
     private void btn_videosBuscadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_videosBuscadosActionPerformed

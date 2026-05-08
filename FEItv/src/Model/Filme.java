@@ -13,6 +13,11 @@ public class Filme extends Video {
     public Filme(String titulo, String genero, int duracao, int ano) {
         super(titulo, genero, duracao, ano);
     }
+    // para buscar no banco de dadps
+    public Filme(String titulo, String genero, int id, int duracao, int ano,
+                 String imagem) {
+        super(titulo, genero, id, duracao, ano, imagem);
+    }
 
   
 
@@ -21,6 +26,7 @@ public class Filme extends Video {
         System.out.println("Filme: "+ getTitulo());
         System.out.println("Gênero: "+  getGenero());
         System.out.println("Duração: "+ getDuracao() + "minutos");
+        System.out.println("Ano: "+ getAno());
         
     }
 

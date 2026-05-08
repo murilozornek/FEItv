@@ -4,19 +4,78 @@
  */
 package View;
 
+import Controller.ControleBuscar;
+import Model.Video;
+import java.awt.Image;
+import java.util.ArrayList;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+
 /**
  *
  * @author Murilo
  */
 public class JanelaBuscar extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JanelaBuscar.class.getName());
+  
+  
+   private ControleBuscar control;
 
+
+
+   
+    public JButton getBt_buscar() {
+        return bt_buscar;
+    }
+
+    public JTextField getTxt_busca() {
+        return txt_busca;
+    }
+   
+
+    
+    public void exibirResultados(ArrayList<Video> videos) {
+        pn_1.removeAll();
+        pn_1.setLayout(new java.awt.FlowLayout());
+        
+        if(videos.isEmpty()){
+            pn_1.add(new javax.swing.JLabel("Nenhum video encontrado"));
+        }else{
+            for( Video v : videos){
+                JPanel card = new JPanel();
+                card.setLayout(new java.awt.BorderLayout());
+                
+                //imagem
+                ImageIcon icone = new ImageIcon(v.getImagem());
+                Image img = icone.getImage().getScaledInstance(150,200, Image.SCALE_SMOOTH);
+                JLabel lblImagem = new JLabel(new ImageIcon(img));
+                
+                //titulo
+                JLabel lblTitulo = new JLabel(v.getTitulo(),JLabel.CENTER);
+                
+                card.add(lblImagem, java.awt.BorderLayout.CENTER);
+                card.add(lblTitulo, java.awt.BorderLayout.SOUTH);
+                
+                pn_1.add(card);
+                
+                
+                
+                
+            }
+        }
+        
+        pn_1.revalidate();
+        pn_1.repaint();
+        
+    }
     /**
      * Creates new form JanelaBuscar
      */
     public JanelaBuscar() {
         initComponents();
+        control = new ControleBuscar(this);
     }
 
     /**
@@ -28,21 +87,70 @@ public class JanelaBuscar extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        bt_buscar = new javax.swing.JButton();
+        txt_busca = new javax.swing.JTextField();
+        pn_1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        bt_buscar.setText("🔎");
+        bt_buscar.addActionListener(this::bt_buscarActionPerformed);
+
+        pn_1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+
+        javax.swing.GroupLayout pn_1Layout = new javax.swing.GroupLayout(pn_1);
+        pn_1.setLayout(pn_1Layout);
+        pn_1Layout.setHorizontalGroup(
+            pn_1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 319, Short.MAX_VALUE)
+        );
+        pn_1Layout.setVerticalGroup(
+            pn_1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 164, Short.MAX_VALUE)
+        );
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel1.setText("Buscar Vídeo");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1)
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(43, 43, 43)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(txt_busca, javax.swing.GroupLayout.PREFERRED_SIZE, 268, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(bt_buscar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(pn_1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(50, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txt_busca, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(bt_buscar, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(pn_1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(36, 36, 36))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void bt_buscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bt_buscarActionPerformed
+        control.buscar();
+    }//GEN-LAST:event_bt_buscarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -61,7 +169,7 @@ public class JanelaBuscar extends javax.swing.JFrame {
                 }
             }
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
+            //logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
 
@@ -70,5 +178,9 @@ public class JanelaBuscar extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton bt_buscar;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JPanel pn_1;
+    private javax.swing.JTextField txt_busca;
     // End of variables declaration//GEN-END:variables
 }
