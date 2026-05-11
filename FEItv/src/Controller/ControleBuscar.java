@@ -23,11 +23,17 @@ import javax.swing.JOptionPane;
 public class ControleBuscar {
     
     private JanelaBuscar tela5;
+ 
+    
 
     public ControleBuscar(JanelaBuscar tela5) {
         this.tela5 = tela5;
     }
 
+    
+    public void voltar(){
+       tela5.dispose();
+    }
     public void buscar(){
         String nome  = tela5.getTxt_busca().getText();
         
