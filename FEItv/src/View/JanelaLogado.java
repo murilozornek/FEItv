@@ -17,6 +17,8 @@ public class JanelaLogado extends javax.swing.JFrame {
     /**
      * Creates new form JanelaLogado
      */
+    JanelaInformacao tela6 = new JanelaInformacao();
+    
     public JanelaLogado(Usuario pessoa) {
         initComponents();
         control = new ControleLogado(this,pessoa);
@@ -115,6 +117,7 @@ public class JanelaLogado extends javax.swing.JFrame {
 
     private void btn_videosBuscadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_videosBuscadosActionPerformed
         // TODO add your handling code here:
+        tela6.setVisible(true);
     }//GEN-LAST:event_btn_videosBuscadosActionPerformed
 
     private void btn_curtirDescutirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_curtirDescutirActionPerformed

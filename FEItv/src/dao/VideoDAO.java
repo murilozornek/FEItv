@@ -27,7 +27,9 @@ public class VideoDAO {
 
     public ArrayList<Video> buscar(String nome) throws SQLException {
         ArrayList<Video> lista = new ArrayList<>();
-        String sql = "SELECT id,titulo,tipo, imagem  FROM \"Videos\" WHERE LOWER (titulo) LIKE LOWER(?)";
+        String sql = "SELECT v.id,v.titulo,v.genero,v.tipo,v.duracao_minutos,"
+                + "v.ano, v.imagem, s.temporadas, s.episodios  FROM \"Videos\" v "
+                + "LEFT JOIN serie s ON v.id = s.id WHERE LOWER (titulo) LIKE LOWER(?)";
         PreparedStatement statement  = conn.prepareStatement(sql);
         
         statement.setString(1,"%" + nome+ "%");
@@ -37,13 +39,20 @@ public class VideoDAO {
             String tipo = resultado.getString("tipo");
             int id = resultado.getInt("id");
             String titulo = resultado.getString("titulo");
+            String genero = resultado.getString("genero");
+            int duracao = resultado.getInt("duracao_minutos");
+            int ano = resultado.getInt("ano");
             String imagem = resultado.getString("imagem");
             
             
+            
             if(tipo.equals("Filme")){
-                lista.add(new Filme(titulo,"",id,0,0,imagem));
+                lista.add(new Filme(titulo,genero,id,duracao,ano,imagem));
             }else{
-                lista.add(new Serie(0,0,titulo,"",id,0,0,imagem));
+                int temporadas = resultado.getInt("temporadas");
+                int episodios = resultado.getInt("episodios");
+                
+                lista.add(new Serie(temporadas,episodios,titulo,genero,id,duracao,ano,imagem));
             }
             
         }

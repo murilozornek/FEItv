@@ -26,9 +26,6 @@ public class JanelaBuscar extends javax.swing.JFrame {
     public JButton getBt_voltar() {
         return bt_voltar;
     }
-
-
-
    
     public JButton getBt_buscar() {
         return bt_buscar;
