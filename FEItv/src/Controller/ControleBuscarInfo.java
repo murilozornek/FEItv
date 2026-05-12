@@ -29,21 +29,21 @@ public class ControleBuscarInfo {
      public void voltar(){
        tela6.dispose();
     }
-     public void buscar(){
-        String nome  = tela6.getTxt_buscarInfo().getText();
-        
-        Conexao conexao = new Conexao();
-     
-        try{
-           Connection conn = conexao.getConnection();
-             VideoDAO dao = new VideoDAO(conn);
-            ArrayList<Video> videos = dao.buscar(nome);
-            tela6.exibirResultados(videos);
-        }catch(SQLException e){
-            JOptionPane.showMessageDialog((tela6),"Erro: " + e.getMessage());
-            e.printStackTrace();
-        }
-            
-    }
+//     public void buscar(){
+//        String nome  = tela6.getTxt_buscarInfo().getText();
+//        
+//        Conexao conexao = new Conexao();
+//     
+//        try{
+//           Connection conn = conexao.getConnection();
+//             VideoDAO dao = new VideoDAO(conn);
+//            ArrayList<Video> videos = dao.buscar(nome);
+//            tela6.exibirResultados(videos);
+//        }catch(SQLException e){
+//            JOptionPane.showMessageDialog((tela6),"Erro: " + e.getMessage());
+//            e.printStackTrace();
+//        }
+//            
+//    }
     
 }

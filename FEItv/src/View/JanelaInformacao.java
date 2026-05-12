@@ -5,10 +5,9 @@
 package View;
 
 import Controller.ControleBuscarInfo;
-import Model.Video;
 import Model.Serie;
+import Model.Video;
 import java.awt.Image;
-import java.util.ArrayList;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -21,103 +20,104 @@ import javax.swing.JTextField;
  */
 public class JanelaInformacao extends javax.swing.JFrame {
     
-   private ControleBuscarInfo control; 
-   
+   private ControleBuscarInfo control;
 
-    public JButton getBt_buscarInfo() {
-        return bt_buscarInfo;
+
+    public JLabel getLbl_ano() {
+        return lbl_ano;
     }
 
-    public JButton getBt_volltar() {
-        return bt_volltar;
+    public JLabel getLbl_duracao() {
+        return lbl_duracao;
     }
 
-    public JTextField getTxt_buscarInfo() {
-        return txt_buscarInfo;
+    public JLabel getLbl_episodios() {
+        return lbl_episodios;
     }
-   
+
+    public JLabel getLbl_genero() {
+        return lbl_genero;
+    }
+
+    public JLabel getLbl_temporadas() {
+        return lbl_temporadas;
+    }
+
+    public JLabel getLbl_titulo() {
+        return lbl_titulo;
+    }
+
+    public JPanel getPn_imagem() {
+        return pn_imagem;
+    }
+    
+   public void setLbl_ano(JLabel lbl_ano) {
+        this.lbl_ano = lbl_ano;
+    }
+
+    public void setLbl_duracao(JLabel lbl_duracao) {
+        this.lbl_duracao = lbl_duracao;
+    }
+
+    public void setLbl_episodios(JLabel lbl_episodios) {
+        this.lbl_episodios = lbl_episodios;
+    }
+
+    public void setLbl_genero(JLabel lbl_genero) {
+        this.lbl_genero = lbl_genero;
+    }
+
+    public void setLbl_temporadas(JLabel lbl_temporadas) {
+        this.lbl_temporadas = lbl_temporadas;
+    }
+
+    public void setLbl_titulo(JLabel lbl_titulo) {
+        this.lbl_titulo = lbl_titulo;
+    }
+
+    public void setPn_imagem(JPanel pn_imagem) {
+        this.pn_imagem = pn_imagem;
+    }
+                 
+               
+       
+         
+    public void exibirResultados(Video v) {
+        //imagem
+        pn_imagem.removeAll();
+        pn_imagem.setLayout(new java.awt.BorderLayout());
+        ImageIcon icone = new ImageIcon(v.getImagem());
+        Image img = icone.getImage().getScaledInstance(pn_imagem.getWidth(),pn_imagem.getHeight(), Image.SCALE_SMOOTH);
+        JLabel lblImagem = new JLabel(new ImageIcon(img));
+        pn_imagem.add(lblImagem);
+                
+       //innformações
+       lbl_titulo.setText("Título: " + v.getTitulo());
+       lbl_genero.setText("Gênero: " + v.getGenero());
+       lbl_ano.setText("Ano: " + v.getAno());
+       lbl_duracao.setText("Duração: " + v.getDuracao()+ " minutos");
+       
+       if(v instanceof Serie){
+           Serie s = (Serie) v;
+           lbl_temporadas.setText("Temporadas: " + s.getTemporadas());
+           lbl_episodios.setText("Episodios: " + s.getEpisodio());
+           lbl_temporadas.setVisible(true);
+           lbl_episodios.setVisible(true);
+       }else{
+           lbl_temporadas.setVisible(false);
+           lbl_episodios.setVisible(false);
+       }           
+                
+               
+  }
 
     /**
      * Creates new form JanelaInformacao
      */
-    
-        
-    public void exibirResultados(ArrayList<Video> videos) {
-        pn_resultado.removeAll();
-        pn_resultado.setLayout(new java.awt.FlowLayout());
-        
-        if(videos.isEmpty()){
-            pn_resultado.add(new javax.swing.JLabel("Nenhum video encontrado"));
-        }else{
-            for( Video v : videos){
-                JPanel card = new JPanel();
-                card.setLayout(new java.awt.BorderLayout());
-                card.setPreferredSize(new java.awt.Dimension(220,300));
-                
-                //imagem
-                ImageIcon icone = new ImageIcon(v.getImagem());
-                Image img = icone.getImage().getScaledInstance(120,150, Image.SCALE_SMOOTH);
-                JLabel lblImagem = new JLabel(new ImageIcon(img));
-                
-                
-                //Painel com as informações
-                JPanel painelInfo = new JPanel();
-                painelInfo.setLayout(new java.awt.GridLayout(0,1));
-                
-                 JLabel lblTitulo = new JLabel("Título: " + v.getTitulo(),JLabel.CENTER);
-                 JLabel lblGenero = new JLabel("Gênero: " + v.getGenero(),JLabel.CENTER);
-                 JLabel lblAno = new JLabel("Ano: " + v.getAno(),JLabel.CENTER);
-                 JLabel lblDuracao = new JLabel("Duração: " + v.getDuracao() + " em minutos",JLabel.CENTER);
-                 
-                painelInfo.add(lblTitulo);
-                painelInfo.add(lblGenero);
-                painelInfo.add(lblAno);
-                painelInfo.add(lblDuracao);
-                 
-//
-                 if(v instanceof Serie){
-                    Serie s = (Serie)v;
-                    JLabel lblTemporadas = new JLabel("Temporadas: " + s.getTemporadas(),JLabel.CENTER);
-                    //JLabel(new JLabel ("temporadas: " + s.getTemporadas(),JLabel.CENTER));
-                    JLabel lblEpisodios = new JLabel("Episodios:  " + s.getEpisodio(),JLabel.CENTER);
-                    //painelInfo.add(new JLabel("Episodios: "+ s.getEpisodio(),JLabel.CENTER));
-                     painelInfo.add(lblTemporadas);
-                     painelInfo.add(lblEpisodios);
-                 
-                 
-                 }
-                 
-               
-                //titulo
-               
-                
-                //genero
-               
-                // JLabel lblTipo = new JLabel(v.getTipo(),JLabel.CENTER);
-                // ano
-               // JLabel lblAno = new JLabel(v.getAno(),JLabel.CENTER);
-                 
-                
-                card.add(lblImagem, java.awt.BorderLayout.NORTH);
-                card.add(painelInfo, java.awt.BorderLayout.CENTER);
-          
-                
-                
-                pn_resultado.add(card);
-                
-                
-                
-                
-            }
-        }
-        
-        pn_resultado.revalidate();
-        pn_resultado.repaint();
-        
-    }
-    public JanelaInformacao() {
+    public JanelaInformacao(Video video) {
         initComponents();
         control = new ControleBuscarInfo(this);
+        exibirResultados(video);
         
     }
 
@@ -130,93 +130,134 @@ public class JanelaInformacao extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        pn_imagem = new javax.swing.JPanel();
+        lbl_titulo = new javax.swing.JLabel();
+        lbl_genero = new javax.swing.JLabel();
+        lbl_duracao = new javax.swing.JLabel();
+        lbl_ano = new javax.swing.JLabel();
+        lbl_temporadas = new javax.swing.JLabel();
+        lbl_episodios = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
-        txt_buscarInfo = new javax.swing.JTextField();
-        bt_buscarInfo = new javax.swing.JButton();
-        bt_volltar = new javax.swing.JButton();
-        pn_resultado = new javax.swing.JPanel();
+        jButton1 = new javax.swing.JButton();
+        btn_curtir = new javax.swing.JButton();
+        btn_descurtir = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        pn_imagem.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        javax.swing.GroupLayout pn_imagemLayout = new javax.swing.GroupLayout(pn_imagem);
+        pn_imagem.setLayout(pn_imagemLayout);
+        pn_imagemLayout.setHorizontalGroup(
+            pn_imagemLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+        pn_imagemLayout.setVerticalGroup(
+            pn_imagemLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 245, Short.MAX_VALUE)
+        );
+
+        lbl_titulo.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        lbl_titulo.setText("jLabel1");
+
+        lbl_genero.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        lbl_genero.setText("jLabel1");
+
+        lbl_duracao.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        lbl_duracao.setText("jLabel1");
+
+        lbl_ano.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        lbl_ano.setText("jLabel1");
+
+        lbl_temporadas.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        lbl_temporadas.setText("jLabel1");
+
+        lbl_episodios.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        lbl_episodios.setText("jLabel1");
+
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel1.setText("Informações Videos");
+        jLabel1.setText("Informações do Filme/Serie");
 
-        txt_buscarInfo.addActionListener(this::txt_buscarInfoActionPerformed);
+        jButton1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jButton1.setText("Voltar");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
-        bt_buscarInfo.setText("🔎");
-        bt_buscarInfo.addActionListener(this::bt_buscarInfoActionPerformed);
+        btn_curtir.setText("👍");
+        btn_curtir.addActionListener(this::btn_curtirActionPerformed);
 
-        bt_volltar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        bt_volltar.setText("Voltar");
-        bt_volltar.addActionListener(this::bt_volltarActionPerformed);
-
-        pn_resultado.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-
-        javax.swing.GroupLayout pn_resultadoLayout = new javax.swing.GroupLayout(pn_resultado);
-        pn_resultado.setLayout(pn_resultadoLayout);
-        pn_resultadoLayout.setHorizontalGroup(
-            pn_resultadoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 366, Short.MAX_VALUE)
-        );
-        pn_resultadoLayout.setVerticalGroup(
-            pn_resultadoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 386, Short.MAX_VALUE)
-        );
+        btn_descurtir.setText("👎");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(pn_imagem, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 55, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(lbl_genero, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(21, 21, 21))
+                    .addComponent(lbl_titulo, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbl_duracao, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbl_ano, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbl_temporadas, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbl_episodios, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)))
+            .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(164, 164, 164)
+                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(166, 166, 166)
-                        .addComponent(bt_volltar, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(44, 44, 44)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(pn_resultado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(txt_buscarInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 287, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(bt_buscarInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                .addContainerGap(55, Short.MAX_VALUE))
+                        .addGap(30, 30, 30)
+                        .addComponent(btn_curtir, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btn_descurtir, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel1)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(22, 22, 22)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(36, 36, 36)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(lbl_titulo, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(32, 32, 32)
+                        .addComponent(lbl_genero)
+                        .addGap(18, 18, 18)
+                        .addComponent(lbl_duracao, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(lbl_ano, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(26, 26, 26)
+                        .addComponent(lbl_temporadas)
+                        .addGap(18, 18, 18)
+                        .addComponent(lbl_episodios))
+                    .addComponent(pn_imagem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txt_buscarInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(bt_buscarInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(28, 28, 28)
-                .addComponent(pn_resultado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 35, Short.MAX_VALUE)
-                .addComponent(bt_volltar, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(31, 31, 31))
+                    .addComponent(btn_curtir)
+                    .addComponent(btn_descurtir))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
+                .addComponent(jButton1)
+                .addGap(14, 14, 14))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void txt_buscarInfoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_buscarInfoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txt_buscarInfoActionPerformed
-
-    private void bt_volltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bt_volltarActionPerformed
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
         control.voltar();
-    }//GEN-LAST:event_bt_volltarActionPerformed
+    }//GEN-LAST:event_jButton1ActionPerformed
 
-    private void bt_buscarInfoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bt_buscarInfoActionPerformed
+    private void btn_curtirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_curtirActionPerformed
         // TODO add your handling code here:
-        control.buscar();
-    }//GEN-LAST:event_bt_buscarInfoActionPerformed
+    }//GEN-LAST:event_btn_curtirActionPerformed
 
     /**
      * @param args the command line arguments
@@ -235,19 +276,25 @@ public class JanelaInformacao extends javax.swing.JFrame {
                 }
             }
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-           // logger.log(java.util.logging.Level.SEVERE, null, ex);
+           
         }
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new JanelaInformacao().setVisible(true));
+    
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton bt_buscarInfo;
-    private javax.swing.JButton bt_volltar;
+    private javax.swing.JButton btn_curtir;
+    private javax.swing.JButton btn_descurtir;
+    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JPanel pn_resultado;
-    private javax.swing.JTextField txt_buscarInfo;
+    private javax.swing.JLabel lbl_ano;
+    private javax.swing.JLabel lbl_duracao;
+    private javax.swing.JLabel lbl_episodios;
+    private javax.swing.JLabel lbl_genero;
+    private javax.swing.JLabel lbl_temporadas;
+    private javax.swing.JLabel lbl_titulo;
+    private javax.swing.JPanel pn_imagem;
     // End of variables declaration//GEN-END:variables
 }

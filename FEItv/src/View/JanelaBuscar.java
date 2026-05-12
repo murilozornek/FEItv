@@ -55,11 +55,21 @@ public class JanelaBuscar extends javax.swing.JFrame {
                 JLabel lblImagem = new JLabel(new ImageIcon(img));
                 
                 //titulo
-                JLabel lblTitulo = new JLabel(v.getTitulo(),JLabel.CENTER);
+                //JLabel lblTitulo = new JLabel(v.getTitulo(),JLabel.CENTER);
                 
                 card.add(lblImagem, java.awt.BorderLayout.CENTER);
-                card.add(lblTitulo, java.awt.BorderLayout.SOUTH);
+               // card.add(lblTitulo, java.awt.BorderLayout.SOUTH);
                 
+               
+               card.addMouseListener(new java.awt.event.MouseAdapter(){
+                   @Override
+                   public void mouseClicked(java.awt.event.MouseEvent e){
+                       JanelaInformacao tela6 = new JanelaInformacao(v);
+                       tela6.setVisible(true);
+                       
+                   }
+               });
+               
                 pn_1.add(card);
                 
                 
