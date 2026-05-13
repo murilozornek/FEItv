@@ -5,6 +5,7 @@
 package View;
 
 import Controller.ControleBuscar;
+import Model.Usuario;
 import Model.Video;
 import java.awt.Image;
 import java.util.ArrayList;
@@ -22,6 +23,7 @@ public class JanelaBuscar extends javax.swing.JFrame {
   
   
    private ControleBuscar control;
+   private Usuario usuarioLogado;
 
     public JButton getBt_voltar() {
         return bt_voltar;
@@ -34,7 +36,12 @@ public class JanelaBuscar extends javax.swing.JFrame {
     public JTextField getTxt_busca() {
         return txt_busca;
     }
+
+    public Usuario getUsuarioLogado() {
+        return usuarioLogado;
+    }
    
+    
 
     
     public void exibirResultados(ArrayList<Video> videos) {
@@ -53,18 +60,14 @@ public class JanelaBuscar extends javax.swing.JFrame {
                 ImageIcon icone = new ImageIcon(v.getImagem());
                 Image img = icone.getImage().getScaledInstance(150,200, Image.SCALE_SMOOTH);
                 JLabel lblImagem = new JLabel(new ImageIcon(img));
-                
-                //titulo
-                //JLabel lblTitulo = new JLabel(v.getTitulo(),JLabel.CENTER);
-                
+               
                 card.add(lblImagem, java.awt.BorderLayout.CENTER);
-               // card.add(lblTitulo, java.awt.BorderLayout.SOUTH);
                 
                
                card.addMouseListener(new java.awt.event.MouseAdapter(){
                    @Override
                    public void mouseClicked(java.awt.event.MouseEvent e){
-                       JanelaInformacao tela6 = new JanelaInformacao(v);
+                       JanelaInformacao tela6 = new JanelaInformacao(v,usuarioLogado);
                        tela6.setVisible(true);
                        
                    }
@@ -85,12 +88,13 @@ public class JanelaBuscar extends javax.swing.JFrame {
     /**
      * Creates new form JanelaBuscar
      */
-    public JanelaBuscar() {
+    public JanelaBuscar(Usuario usuario) {
         initComponents();
+        this.usuarioLogado = usuario;
         control = new ControleBuscar(this);
         
-        setMinimumSize(new java.awt.Dimension(450,400));
         
+        setMinimumSize(new java.awt.Dimension(450,400));
         pn_1.setPreferredSize(new java.awt.Dimension(350,200));
     }
 
@@ -209,7 +213,7 @@ public class JanelaBuscar extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new JanelaBuscar().setVisible(true));
+        
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -28,7 +28,7 @@ public class VideoDAO {
     public ArrayList<Video> buscar(String nome) throws SQLException {
         ArrayList<Video> lista = new ArrayList<>();
         String sql = "SELECT v.id,v.titulo,v.genero,v.tipo,v.duracao_minutos,"
-                + "v.ano, v.imagem, s.temporadas, s.episodios  FROM \"Videos\" v "
+                + "v.ano, v.imagem, s.temporadas, s.episodios  FROM videos v "
                 + "LEFT JOIN serie s ON v.id = s.id WHERE LOWER (titulo) LIKE LOWER(?)";
         PreparedStatement statement  = conn.prepareStatement(sql);
         
@@ -59,7 +59,22 @@ public class VideoDAO {
         return lista;
         
     }
-  
+    public void curtir(String nomeUsuario, int videoId) throws SQLException{
+        String sql = "INSERT INTO curtida (nome_usuario, video_id) VALUES(?,?)";
+        PreparedStatement statement = conn.prepareStatement(sql);
+        statement.setString(1,nomeUsuario);
+        statement.setInt(2, videoId);
+        statement.execute();
+        
+    }
+    public void descurtir(String nomeUsuario,int videoId) throws SQLException{
+        String sql = "DELETE INTO curtida WHERE nome_usuario = ? AND video_id = ?";
+        PreparedStatement statement = conn.prepareStatement(sql);
+        statement.setString(1,nomeUsuario );
+        statement.setInt(2, videoId);
+        statement.execute();
+        
+    }  
     
 
 }

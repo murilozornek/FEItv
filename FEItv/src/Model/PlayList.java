@@ -10,33 +10,31 @@ import java.util.ArrayList;
  *
  * @author Murilo
  */
-public class ListaReproducao {
+public class PlayList {
     // usuarioId funciona para que cada usuario acesse apenas a propria lista de reprodução
-    private int id, usuarioId;
-    private String nome;
+    private int id ;
+    private String nomeUsuario,nome;
     private ArrayList<Video> videos;
 
-    // criar uma nova lista
-    public ListaReproducao(int usuarioId, String nome, ArrayList<Video> videos) {
-        this.usuarioId = usuarioId;
-        this.nome = nome;
-        this.videos = new ArrayList<>();
-    }
+    // criar uma nova playlist
+   
     //buscar no banco de dados
-    public ListaReproducao(int id, int usuarioId, String nome, ArrayList<Video> videos) {
+    public PlayList(int id,String nomeUsuario, String nome) {
         this.id = id;
-        this.usuarioId = usuarioId;
+        this.nomeUsuario = nomeUsuario;
         this.nome = nome;
-        this.videos = new ArrayList<>();
+        
     }
 
     public int getId() {
         return id;
     }
 
-    public int getUsuarioId() {
-        return usuarioId;
+    public String getNomeUsuario() {
+        return nomeUsuario;
     }
+
+   
 
     public String getNome() {
         return nome;

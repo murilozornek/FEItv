@@ -29,18 +29,16 @@
                   <Component id="jLabel1" max="32767" attributes="0"/>
                   <Component id="pn_imagem" max="32767" attributes="0"/>
               </Group>
-              <EmptySpace pref="55" max="32767" attributes="0"/>
-              <Group type="103" groupAlignment="0" attributes="0">
-                  <Group type="102" alignment="1" attributes="0">
-                      <Component id="lbl_genero" min="-2" pref="156" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="21" max="-2" attributes="0"/>
-                  </Group>
-                  <Component id="lbl_titulo" alignment="0" min="-2" pref="156" max="-2" attributes="0"/>
-                  <Component id="lbl_duracao" alignment="0" min="-2" pref="156" max="-2" attributes="0"/>
-                  <Component id="lbl_ano" alignment="0" min="-2" pref="156" max="-2" attributes="0"/>
-                  <Component id="lbl_temporadas" alignment="0" min="-2" pref="156" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="34" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                  <Component id="lbl_temporadas" min="-2" pref="156" max="-2" attributes="0"/>
                   <Component id="lbl_episodios" min="-2" pref="156" max="-2" attributes="0"/>
+                  <Component id="lbl_ano" alignment="0" min="-2" pref="156" max="-2" attributes="0"/>
+                  <Component id="lbl_titulo" alignment="0" pref="215" max="32767" attributes="0"/>
+                  <Component id="lbl_genero" alignment="0" max="32767" attributes="0"/>
+                  <Component id="lbl_duracao" alignment="0" max="32767" attributes="0"/>
               </Group>
+              <EmptySpace min="0" pref="32" max="32767" attributes="0"/>
           </Group>
           <Group type="102" attributes="0">
               <Group type="103" groupAlignment="0" attributes="0">
@@ -50,9 +48,9 @@
                   </Group>
                   <Group type="102" alignment="0" attributes="0">
                       <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
-                      <Component id="btn_curtir" min="-2" pref="34" max="-2" attributes="0"/>
-                      <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Component id="btn_descurtir" min="-2" pref="38" max="-2" attributes="0"/>
+                      <Component id="btn_curtir" min="-2" pref="80" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="btn_descurtir" min="-2" pref="92" max="-2" attributes="0"/>
                   </Group>
               </Group>
               <EmptySpace max="32767" attributes="0"/>
@@ -67,12 +65,13 @@
               <EmptySpace min="-2" pref="36" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" attributes="0">
+                      <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
                       <Component id="lbl_titulo" min="-2" pref="24" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="32" max="-2" attributes="0"/>
+                      <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Component id="lbl_genero" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Component id="lbl_duracao" min="-2" pref="29" max="-2" attributes="0"/>
-                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="lbl_ano" min="-2" pref="22" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
                       <Component id="lbl_temporadas" min="-2" max="-2" attributes="0"/>
@@ -185,7 +184,7 @@
     </Component>
     <Component class="javax.swing.JButton" name="btn_curtir">
       <Properties>
-        <Property name="text" type="java.lang.String" value="\ud83d\udc4d" containsInvalidXMLChars="true"/>
+        <Property name="text" type="java.lang.String" value="Curtir"/>
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btn_curtirActionPerformed"/>
@@ -193,7 +192,7 @@
     </Component>
     <Component class="javax.swing.JButton" name="btn_descurtir">
       <Properties>
-        <Property name="text" type="java.lang.String" value="\ud83d\udc4e" containsInvalidXMLChars="true"/>
+        <Property name="text" type="java.lang.String" value="Descurtir"/>
       </Properties>
     </Component>
   </SubComponents>

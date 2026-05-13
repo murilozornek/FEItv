@@ -14,15 +14,18 @@ import Model.Video;
 public class JanelaLogado extends javax.swing.JFrame {
     
     private ControleLogado control;
-    JanelaBuscar tela5 = new JanelaBuscar();
-    /**
-     * Creates new form JanelaLogado
-     */
-    
+    private Usuario usuarioLogado;
+    JanelaBuscar tela5 = new JanelaBuscar(usuarioLogado);
+
+    public Usuario getUsuarioLogado() {
+        return usuarioLogado;
+    }
+  
     
     
     public JanelaLogado(Usuario pessoa) {
         initComponents();
+        this.usuarioLogado = pessoa;
         control = new ControleLogado(this,pessoa);
     }
 
@@ -38,7 +41,6 @@ public class JanelaLogado extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         btn_buscar = new javax.swing.JButton();
-        btn_videosBuscados = new javax.swing.JButton();
         btn_curtirDescutir = new javax.swing.JButton();
         btn_GerenciarLista = new javax.swing.JButton();
         btn_sair = new javax.swing.JButton();
@@ -54,13 +56,10 @@ public class JanelaLogado extends javax.swing.JFrame {
         btn_buscar.setText("Buscar video pelo nome");
         btn_buscar.addActionListener(this::btn_buscarActionPerformed);
 
-        btn_videosBuscados.setText("Visualizar historico de videos");
-        btn_videosBuscados.addActionListener(this::btn_videosBuscadosActionPerformed);
-
         btn_curtirDescutir.setText("Curtir ou Descurtir videos");
         btn_curtirDescutir.addActionListener(this::btn_curtirDescutirActionPerformed);
 
-        btn_GerenciarLista.setText("Gerenciar lista de videos favoritos");
+        btn_GerenciarLista.setText("Gerenciar playlist");
         btn_GerenciarLista.addActionListener(this::btn_GerenciarListaActionPerformed);
 
         btn_sair.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -75,8 +74,6 @@ public class JanelaLogado extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(btn_sair, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btn_GerenciarLista, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btn_curtirDescutir, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btn_videosBuscados, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                         .addGroup(layout.createSequentialGroup()
                             .addGap(157, 157, 157)
@@ -86,7 +83,9 @@ public class JanelaLogado extends javax.swing.JFrame {
                             .addComponent(jLabel2))
                         .addGroup(layout.createSequentialGroup()
                             .addGap(110, 110, 110)
-                            .addComponent(btn_buscar, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(btn_curtirDescutir, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(btn_buscar, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                 .addContainerGap(155, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -96,17 +95,15 @@ public class JanelaLogado extends javax.swing.JFrame {
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel2)
-                .addGap(35, 35, 35)
+                .addGap(59, 59, 59)
                 .addComponent(btn_buscar)
-                .addGap(18, 18, 18)
-                .addComponent(btn_videosBuscados)
-                .addGap(18, 18, 18)
+                .addGap(26, 26, 26)
                 .addComponent(btn_curtirDescutir)
-                .addGap(18, 18, 18)
+                .addGap(27, 27, 27)
                 .addComponent(btn_GerenciarLista)
-                .addGap(44, 44, 44)
+                .addGap(36, 36, 36)
                 .addComponent(btn_sair)
-                .addContainerGap(52, Short.MAX_VALUE))
+                .addContainerGap(60, Short.MAX_VALUE))
         );
 
         pack();
@@ -116,11 +113,6 @@ public class JanelaLogado extends javax.swing.JFrame {
         // TODO add your handling code here:
         tela5.setVisible(true);
     }//GEN-LAST:event_btn_buscarActionPerformed
-
-    private void btn_videosBuscadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_videosBuscadosActionPerformed
-        // TODO add your handling code here:
-     
-    }//GEN-LAST:event_btn_videosBuscadosActionPerformed
 
     private void btn_curtirDescutirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_curtirDescutirActionPerformed
         // TODO add your handling code here:
@@ -164,7 +156,6 @@ public class JanelaLogado extends javax.swing.JFrame {
     private javax.swing.JButton btn_buscar;
     private javax.swing.JButton btn_curtirDescutir;
     private javax.swing.JButton btn_sair;
-    private javax.swing.JButton btn_videosBuscados;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     // End of variables declaration//GEN-END:variables
