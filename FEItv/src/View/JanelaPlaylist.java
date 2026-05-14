@@ -47,6 +47,8 @@ public class JanelaPlaylist extends javax.swing.JFrame {
               card.addMouseListener(new java.awt.event.MouseAdapter() {
                   @Override
                   public void mouseClicked(java.awt.event.MouseEvent e){
+                      JanelaPlaylistInfo tela9 = new JanelaPlaylistInfo(p,usuarioLogado);
+                      tela9.setVisible(true);
                       
                   }
               });
@@ -84,7 +86,7 @@ public class JanelaPlaylist extends javax.swing.JFrame {
         bt_novaPlaylist = new javax.swing.JButton();
         bt_voltar = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel1.setText("Minhas playlists");

@@ -3,14 +3,13 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/Murilo/Documents/GitHub/FEItv/FEItv/src/Controller/ControleBuscar.java</file>
-            <file>file:/C:/Users/Murilo/Documents/GitHub/FEItv/FEItv/src/Controller/ControleBuscarInfo.java</file>
-            <file>file:/C:/Users/Murilo/Documents/GitHub/FEItv/FEItv/src/View/JanelaInformacao.java</file>
             <file>file:/C:/Users/Murilo/Documents/GitHub/FEItv/FEItv/src/View/JanelaBuscar.java</file>
-            <file>file:/C:/Users/Murilo/Documents/GitHub/FEItv/FEItv/src/Controller/ControleLogado.java</file>
-            <file>file:/C:/Users/Murilo/Documents/GitHub/FEItv/FEItv/src/View/JanelaLogado.java</file>
             <file>file:/C:/Users/Murilo/Documents/GitHub/FEItv/FEItv/src/dao/VideoDAO.java</file>
             <file>file:/C:/Users/Murilo/Documents/GitHub/FEItv/FEItv/src/View/JanelaPlaylist.java</file>
+            <file>file:/C:/Users/Murilo/Documents/GitHub/FEItv/FEItv/src/Model/PlayList.java</file>
+            <file>file:/C:/Users/Murilo/Documents/GitHub/FEItv/FEItv/src/Controller/ControlePlaylist.java</file>
+            <file>file:/C:/Users/Murilo/Documents/GitHub/FEItv/FEItv/src/View/JanelaPlaylistInfo.java</file>
+            <file>file:/C:/Users/Murilo/Documents/GitHub/FEItv/FEItv/src/Controller/ControlePlaylistInfo.java</file>
         </group>
     </open-files>
 </project-private>

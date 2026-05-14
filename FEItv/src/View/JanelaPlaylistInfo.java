@@ -4,20 +4,84 @@
  */
 package View;
 
+import Controller.ControlePlaylistInfo;
+import Model.PlayList;
+import Model.Usuario;
+import Model.Video;
+import java.awt.Color;
+import java.awt.Image;
+import java.util.ArrayList;
+import javax.swing.ImageIcon;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+
 /**
  *
  * @author Murilo
  */
 public class JanelaPlaylistInfo extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JanelaPlaylistInfo.class.getName());
+    private ControlePlaylistInfo control;
+    private Usuario usuarioLogado;
+    private Video videoSelecionado;
+   
 
     /**
      * Creates new form JanelaPlaylistInfo
      */
-    public JanelaPlaylistInfo() {
-        initComponents();
+    
+    public void exibirVideos(ArrayList<Video> videos){
+        pn_videosPlaylist.removeAll();
+        pn_videosPlaylist.setLayout(new java.awt.FlowLayout());
+        
+        if(videos.isEmpty()){
+            pn_videosPlaylist.add(new javax.swing.JLabel("Nenhum vídeo na playlist"));
+        }else {
+            for(Video v : videos){
+                JPanel card = new JPanel();
+                card.setLayout(new java.awt.BorderLayout());
+                card.setPreferredSize(new java.awt.Dimension(120,180));
+                
+                ImageIcon icone = new ImageIcon(v.getImagem());
+                Image img = icone.getImage().getScaledInstance(120, 150, Image.SCALE_SMOOTH);
+                JLabel lblImagem = new JLabel(new ImageIcon(img));
+                
+                card.add(lblImagem, java.awt.BorderLayout.CENTER);
+                
+                card.addMouseListener(new java.awt.event.MouseAdapter() {
+                    public void mouseClicked(java.awt.event.MouseEvent e){
+                        videoSelecionado = v;
+                        //destacar o card selecionado
+                        card.setBorder(javax.swing.BorderFactory.createLineBorder(Color.blue,2));
+                    }
+                    
+                });
+                
+                pn_videosPlaylist.add(card);
+                
+                
+            }
+        }
+        pn_videosPlaylist.revalidate();
+        pn_videosPlaylist.repaint();
+        
+        
     }
+    public JanelaPlaylistInfo(PlayList playlist, Usuario usuario) {
+        initComponents();
+        this.control = new ControlePlaylistInfo(this,playlist);
+        this.usuarioLogado = usuario;
+        lbl_nomePlaylist.setText(playlist.getNome());
+        control.carregarVideos();
+    }
+
+    public Usuario getUsuarioLogado() {
+        return usuarioLogado;
+    }
+
+    public Video getVideoSelecionado() {
+        return videoSelecionado;
+    }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -36,7 +100,7 @@ public class JanelaPlaylistInfo extends javax.swing.JFrame {
         bt_voltar = new javax.swing.JButton();
         bt_excluirPlaylist = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel1.setText("Informações da  Playlist");
@@ -59,15 +123,19 @@ public class JanelaPlaylistInfo extends javax.swing.JFrame {
 
         bt_adicionarVideo.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         bt_adicionarVideo.setText("+");
+        bt_adicionarVideo.addActionListener(this::bt_adicionarVideoActionPerformed);
 
         bt_removerVideo.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         bt_removerVideo.setText("-");
+        bt_removerVideo.addActionListener(this::bt_removerVideoActionPerformed);
 
         bt_voltar.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         bt_voltar.setText("Voltar");
+        bt_voltar.addActionListener(this::bt_voltarActionPerformed);
 
         bt_excluirPlaylist.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         bt_excluirPlaylist.setText("Excluir playlist");
+        bt_excluirPlaylist.addActionListener(this::bt_excluirPlaylistActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -125,6 +193,26 @@ public class JanelaPlaylistInfo extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void bt_voltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bt_voltarActionPerformed
+        // TODO add your handling code here:
+        control.voltar();
+    }//GEN-LAST:event_bt_voltarActionPerformed
+
+    private void bt_excluirPlaylistActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bt_excluirPlaylistActionPerformed
+        // TODO add your handling code here:
+        control.excluirPlaylist();
+    }//GEN-LAST:event_bt_excluirPlaylistActionPerformed
+
+    private void bt_adicionarVideoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bt_adicionarVideoActionPerformed
+
+        control.adicionarVideoPlaylist();
+    }//GEN-LAST:event_bt_adicionarVideoActionPerformed
+
+    private void bt_removerVideoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bt_removerVideoActionPerformed
+        // TODO add your handling code here:
+        control.removerVideo();
+    }//GEN-LAST:event_bt_removerVideoActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -142,12 +230,12 @@ public class JanelaPlaylistInfo extends javax.swing.JFrame {
                 }
             }
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
+            
         }
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new JanelaPlaylistInfo().setVisible(true));
+       
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

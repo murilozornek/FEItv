@@ -15,7 +15,10 @@ public class JanelaLogado extends javax.swing.JFrame {
     
     private ControleLogado control;
     private Usuario usuarioLogado;
-    JanelaBuscar tela5 = new JanelaBuscar(usuarioLogado);
+    JanelaBuscar tela5;
+    JanelaPlaylist tela8;
+   
+  
 
     public Usuario getUsuarioLogado() {
         return usuarioLogado;
@@ -27,6 +30,8 @@ public class JanelaLogado extends javax.swing.JFrame {
         initComponents();
         this.usuarioLogado = pessoa;
         control = new ControleLogado(this,pessoa);
+         tela5 = new JanelaBuscar(usuarioLogado);
+       
     }
 
     /**
@@ -120,6 +125,8 @@ public class JanelaLogado extends javax.swing.JFrame {
 
     private void btn_GerenciarListaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_GerenciarListaActionPerformed
         // TODO add your handling code here:
+        tela8 = new JanelaPlaylist(usuarioLogado);
+        tela8.setVisible(true);
     }//GEN-LAST:event_btn_GerenciarListaActionPerformed
 
     private void btn_sairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_sairActionPerformed

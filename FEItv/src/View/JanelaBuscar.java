@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
@@ -24,6 +25,13 @@ public class JanelaBuscar extends javax.swing.JFrame {
   
    private ControleBuscar control;
    private Usuario usuarioLogado;
+   private int playlisyId;
+   private boolean modoPlaylist;
+
+    public int getPlaylisyId() {
+        return playlisyId;
+    }
+   
 
     public JButton getBt_voltar() {
         return bt_voltar;
@@ -67,8 +75,17 @@ public class JanelaBuscar extends javax.swing.JFrame {
                card.addMouseListener(new java.awt.event.MouseAdapter(){
                    @Override
                    public void mouseClicked(java.awt.event.MouseEvent e){
+                       int escolha = JOptionPane.showConfirmDialog(null,
+                                        "Deseja adicionar á playlisy?","Opcoes",JOptionPane.YES_NO_OPTION);
+                       
+                     if(escolha == JOptionPane.NO_OPTION){
+                         //abra as informações
                        JanelaInformacao tela6 = new JanelaInformacao(v,usuarioLogado);
                        tela6.setVisible(true);
+                     }else if (escolha == JOptionPane.YES_OPTION){
+                         control.adicionarVideoPlaylist(v);
+                     }  
+                      
                        
                    }
                });
@@ -96,6 +113,15 @@ public class JanelaBuscar extends javax.swing.JFrame {
         
         setMinimumSize(new java.awt.Dimension(450,400));
         pn_1.setPreferredSize(new java.awt.Dimension(350,200));
+    }
+    
+    //construtor modo playlist
+    public JanelaBuscar(Usuario usuario, int playlistId){
+        initComponents();
+        this.usuarioLogado = usuario;
+        this.playlisyId = playlistId;
+        this.modoPlaylist = true;
+        control = new ControleBuscar(this);
     }
 
     /**
