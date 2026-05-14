@@ -65,8 +65,16 @@ public class ControlePlaylistInfo {
     }
     public void adicionarVideoPlaylist(){
         JanelaBuscar janela = new JanelaBuscar(tela8.getUsuarioLogado(),playlist.getId());
+        
+        // carrega os videos quando a janela de busca por fechada
+        janela.addWindowListener( new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosed(java.awt.event.WindowEvent e){
+                carregarVideos();
+            }
+        });
         janela.setVisible(true);
-        carregarVideos();
+        
     }
     public void removerVideo(){
         Video v = tela8.getVideoSelecionado();

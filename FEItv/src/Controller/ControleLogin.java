@@ -5,6 +5,7 @@
 package Controller;
 
 import Model.Usuario;
+import View.JanelaInicial;
 import View.JanelaLogado;
 import View.JanelaLogin;
 import dao.Conexao;
@@ -18,8 +19,11 @@ import javax.swing.JOptionPane;
 public class ControleLogin {
     private JanelaLogin tela3;
 
+
     public ControleLogin(JanelaLogin tela3) {
         this.tela3 = tela3;
+     
+        
     }
     
     public void loginUsuario() {
@@ -39,6 +43,7 @@ public class ControleLogin {
                 JanelaLogado tela4 = new JanelaLogado(new Usuario(nome,nome_usuario,senha));
                 tela4.setVisible(true);
                 tela3.setVisible(false);
+                
                 
             }else{
                 JOptionPane.showMessageDialog(tela3, "Login nao efetuado","Error",

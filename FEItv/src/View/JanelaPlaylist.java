@@ -8,6 +8,7 @@ import Controller.ControlePlaylist;
 import Model.PlayList;
 import Model.Usuario;
 import java.util.ArrayList;
+import static javax.swing.BorderFactory.createLineBorder;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
@@ -40,6 +41,8 @@ public class JanelaPlaylist extends javax.swing.JFrame {
               JPanel card = new JPanel();
               card.setLayout(new java.awt.BorderLayout());
               card.setPreferredSize(new java.awt.Dimension(150,50));
+              
+              card.setBorder(javax.swing.BorderFactory.createLineBorder(java.awt.Color.black,2));
               
               JLabel lblNome = new JLabel(p.getNome(), JLabel.CENTER);
               card.add(lblNome, java.awt.BorderLayout.CENTER);
@@ -104,11 +107,11 @@ public class JanelaPlaylist extends javax.swing.JFrame {
             .addGap(0, 218, Short.MAX_VALUE)
         );
 
-        bt_novaPlaylist.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        bt_novaPlaylist.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         bt_novaPlaylist.setText("Nova Playlist");
         bt_novaPlaylist.addActionListener(this::bt_novaPlaylistActionPerformed);
 
-        bt_voltar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        bt_voltar.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         bt_voltar.setText("Voltar");
         bt_voltar.addActionListener(this::bt_voltarActionPerformed);
 

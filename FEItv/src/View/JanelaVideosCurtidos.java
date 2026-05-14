@@ -96,7 +96,7 @@ public class JanelaVideosCurtidos extends javax.swing.JFrame {
             .addGap(0, 224, Short.MAX_VALUE)
         );
 
-        btn_voltar.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btn_voltar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btn_voltar.setText("Voltar");
         btn_voltar.addActionListener(this::btn_voltarActionPerformed);
 

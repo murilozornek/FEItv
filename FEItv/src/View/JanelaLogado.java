@@ -136,7 +136,7 @@ public class JanelaLogado extends javax.swing.JFrame {
 
     private void btn_sairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_sairActionPerformed
         // TODO add your handling code here:
-        tela4.dispose();
+        System.exit(0);
     }//GEN-LAST:event_btn_sairActionPerformed
 
     /**

@@ -81,6 +81,7 @@ public class ControleBuscar {
                        if(p.getNome().equals(escolha)){
                            dao.adicionarVideo(p.getId(), v.getId());
                            JOptionPane.showMessageDialog(tela5, "Vídeo adicionado");
+                           tela5.dispose();
                            break;
                        }
                    }

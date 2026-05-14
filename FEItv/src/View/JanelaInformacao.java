@@ -123,7 +123,7 @@ public class JanelaInformacao extends javax.swing.JFrame {
        if(v instanceof Serie){
            Serie s = (Serie) v;
            lbl_temporadas.setText("Temporadas: " + s.getTemporadas());
-           lbl_episodios.setText("Episodios: " + s.getEpisodio());
+           lbl_episodios.setText("Episodios: " + s.getEpisodio()+ " por temporada");
            lbl_status.setText("Status: " +s.status());
            
            lbl_temporadas.setVisible(true);
@@ -190,33 +190,35 @@ public class JanelaInformacao extends javax.swing.JFrame {
         );
 
         lbl_titulo.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
-        lbl_titulo.setText("jLabel1");
+        lbl_titulo.setText(".");
 
         lbl_genero.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
-        lbl_genero.setText("jLabel1");
+        lbl_genero.setText(".");
 
         lbl_duracao.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
-        lbl_duracao.setText("jLabel1");
+        lbl_duracao.setText(".");
 
         lbl_ano.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
-        lbl_ano.setText("jLabel1");
+        lbl_ano.setText(".");
 
         lbl_temporadas.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
-        lbl_temporadas.setText("jLabel1");
+        lbl_temporadas.setText(".");
 
         lbl_episodios.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
-        lbl_episodios.setText("jLabel1");
+        lbl_episodios.setText(".");
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel1.setText("Informações do Filme/Serie");
 
-        jButton1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButton1.setText("Voltar");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
+        btn_curtir.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btn_curtir.setText("Curtir");
         btn_curtir.addActionListener(this::btn_curtirActionPerformed);
 
+        btn_descurtir.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btn_descurtir.setText("Descurtir");
         btn_descurtir.addActionListener(this::btn_descurtirActionPerformed);
 
@@ -235,14 +237,14 @@ public class JanelaInformacao extends javax.swing.JFrame {
                 .addGap(34, 34, 34)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(lbl_temporadas, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(lbl_episodios, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(lbl_ano, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(lbl_genero, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(lbl_duracao, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                             .addComponent(lbl_titulo, javax.swing.GroupLayout.DEFAULT_SIZE, 215, Short.MAX_VALUE)
-                            .addGap(86, 86, 86)))
+                            .addGap(86, 86, 86))
+                        .addComponent(lbl_temporadas, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lbl_episodios, javax.swing.GroupLayout.PREFERRED_SIZE, 228, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(lbl_status, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(0, 0, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()

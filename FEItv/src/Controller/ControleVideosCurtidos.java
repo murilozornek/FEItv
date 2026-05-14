@@ -32,7 +32,6 @@ public class ControleVideosCurtidos {
             Connection conn = conexao.getConnection();
             VideoDAO dao = new VideoDAO(conn);
             String nomeUsuario = curtidos.getUsuarioLogado().getNome_usuario();
-            System.out.println("Usuario Logado: " + nomeUsuario);
             ArrayList<Video> videos = dao.buscarVideosCurtidos(nomeUsuario);
             curtidos.exibirVideos(videos);
             
