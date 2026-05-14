@@ -1,1 +1,2 @@
 # FEItv
+O projeto FEItv  foi desenvolvido como atividade da disciplina Arquitetura de Software e Programação Oreientada a Obejtos, com o objetivo de  construir uma plataforma de informações sobre vídeos, como filmes  e séries. A proposta do sistema é se inspirar em plataformas de streaming , como Netflix e Youtube, mas sem a necessidade de reproduzir os vídeos. O foco principal está no cadastro, busca , organização e interação do usuario com os conteúdos disponívies.
