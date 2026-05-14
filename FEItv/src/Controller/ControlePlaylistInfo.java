@@ -66,6 +66,7 @@ public class ControlePlaylistInfo {
     public void adicionarVideoPlaylist(){
         JanelaBuscar janela = new JanelaBuscar(tela8.getUsuarioLogado(),playlist.getId());
         janela.setVisible(true);
+        carregarVideos();
     }
     public void removerVideo(){
         Video v = tela8.getVideoSelecionado();

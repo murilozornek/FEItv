@@ -63,6 +63,14 @@ public class JanelaInformacao extends javax.swing.JFrame {
     public Video getVideoAtual() {
         return videoAtual;
     }
+
+    public JLabel getLbl_status() {
+        return lbl_status;
+    }
+
+    public void setLbl_status(JLabel lbl_status) {
+        this.lbl_status = lbl_status;
+    }
     
     
     
@@ -116,11 +124,15 @@ public class JanelaInformacao extends javax.swing.JFrame {
            Serie s = (Serie) v;
            lbl_temporadas.setText("Temporadas: " + s.getTemporadas());
            lbl_episodios.setText("Episodios: " + s.getEpisodio());
+           lbl_status.setText("Status: " +s.status());
+           
            lbl_temporadas.setVisible(true);
            lbl_episodios.setVisible(true);
+           lbl_status.setVisible(true);
        }else{
            lbl_temporadas.setVisible(false);
            lbl_episodios.setVisible(false);
+           lbl_status.setVisible(false);
        }           
                 
                
@@ -135,6 +147,7 @@ public class JanelaInformacao extends javax.swing.JFrame {
         this.videoAtual = video;
         control = new ControleBuscarInfo(this);
         exibirResultados(video);
+        control.carregarStatusSerie();
         
       
     }
@@ -159,8 +172,9 @@ public class JanelaInformacao extends javax.swing.JFrame {
         jButton1 = new javax.swing.JButton();
         btn_curtir = new javax.swing.JButton();
         btn_descurtir = new javax.swing.JButton();
+        lbl_status = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         pn_imagem.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
@@ -204,6 +218,10 @@ public class JanelaInformacao extends javax.swing.JFrame {
         btn_curtir.addActionListener(this::btn_curtirActionPerformed);
 
         btn_descurtir.setText("Descurtir");
+        btn_descurtir.addActionListener(this::btn_descurtirActionPerformed);
+
+        lbl_status.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        lbl_status.setText(".");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -215,14 +233,18 @@ public class JanelaInformacao extends javax.swing.JFrame {
                     .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(pn_imagem, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(34, 34, 34)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(lbl_temporadas, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lbl_episodios, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lbl_ano, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lbl_titulo, javax.swing.GroupLayout.DEFAULT_SIZE, 215, Short.MAX_VALUE)
-                    .addComponent(lbl_genero, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(lbl_duracao, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(0, 32, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(lbl_temporadas, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lbl_episodios, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lbl_ano, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lbl_genero, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lbl_duracao, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                            .addComponent(lbl_titulo, javax.swing.GroupLayout.DEFAULT_SIZE, 215, Short.MAX_VALUE)
+                            .addGap(86, 86, 86)))
+                    .addComponent(lbl_status, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(0, 0, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
@@ -238,12 +260,16 @@ public class JanelaInformacao extends javax.swing.JFrame {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(22, 22, 22)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(36, 36, 36)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(20, 20, 20)
+                        .addGap(22, 22, 22)
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(36, 36, 36)
+                        .addComponent(pn_imagem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(97, 97, 97)
+                        .addComponent(lbl_status)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(lbl_titulo, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(lbl_genero)
@@ -254,8 +280,7 @@ public class JanelaInformacao extends javax.swing.JFrame {
                         .addGap(26, 26, 26)
                         .addComponent(lbl_temporadas)
                         .addGap(18, 18, 18)
-                        .addComponent(lbl_episodios))
-                    .addComponent(pn_imagem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(lbl_episodios)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btn_curtir)
@@ -275,7 +300,13 @@ public class JanelaInformacao extends javax.swing.JFrame {
 
     private void btn_curtirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_curtirActionPerformed
         // TODO add your handling code here:
+        control.curtir();
     }//GEN-LAST:event_btn_curtirActionPerformed
+
+    private void btn_descurtirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_descurtirActionPerformed
+        // TODO add your handling code here:
+        control.descurtir();
+    }//GEN-LAST:event_btn_descurtirActionPerformed
 
     /**
      * @param args the command line arguments
@@ -311,6 +342,7 @@ public class JanelaInformacao extends javax.swing.JFrame {
     private javax.swing.JLabel lbl_duracao;
     private javax.swing.JLabel lbl_episodios;
     private javax.swing.JLabel lbl_genero;
+    private javax.swing.JLabel lbl_status;
     private javax.swing.JLabel lbl_temporadas;
     private javax.swing.JLabel lbl_titulo;
     private javax.swing.JPanel pn_imagem;

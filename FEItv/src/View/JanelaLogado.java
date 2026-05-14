@@ -12,11 +12,12 @@ import Model.Video;
  * @author Murilo
  */
 public class JanelaLogado extends javax.swing.JFrame {
-    
+    JanelaLogado tela4;
     private ControleLogado control;
     private Usuario usuarioLogado;
     JanelaBuscar tela5;
     JanelaPlaylist tela8;
+    JanelaVideosCurtidos curtidos;
    
   
 
@@ -30,7 +31,8 @@ public class JanelaLogado extends javax.swing.JFrame {
         initComponents();
         this.usuarioLogado = pessoa;
         control = new ControleLogado(this,pessoa);
-         tela5 = new JanelaBuscar(usuarioLogado);
+        tela5 = new JanelaBuscar(usuarioLogado);
+        
        
     }
 
@@ -61,7 +63,7 @@ public class JanelaLogado extends javax.swing.JFrame {
         btn_buscar.setText("Buscar video pelo nome");
         btn_buscar.addActionListener(this::btn_buscarActionPerformed);
 
-        btn_curtirDescutir.setText("Curtir ou Descurtir videos");
+        btn_curtirDescutir.setText(" Vídeos curtidos");
         btn_curtirDescutir.addActionListener(this::btn_curtirDescutirActionPerformed);
 
         btn_GerenciarLista.setText("Gerenciar playlist");
@@ -121,6 +123,9 @@ public class JanelaLogado extends javax.swing.JFrame {
 
     private void btn_curtirDescutirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_curtirDescutirActionPerformed
         // TODO add your handling code here:
+        curtidos = new JanelaVideosCurtidos(usuarioLogado);
+        curtidos.setVisible(true);
+        
     }//GEN-LAST:event_btn_curtirDescutirActionPerformed
 
     private void btn_GerenciarListaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_GerenciarListaActionPerformed
@@ -131,6 +136,7 @@ public class JanelaLogado extends javax.swing.JFrame {
 
     private void btn_sairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_sairActionPerformed
         // TODO add your handling code here:
+        tela4.dispose();
     }//GEN-LAST:event_btn_sairActionPerformed
 
     /**
